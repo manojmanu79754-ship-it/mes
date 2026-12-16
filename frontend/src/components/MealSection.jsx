@@ -1,4 +1,4 @@
-import { Utensils } from "lucide-react";
+﻿import { Utensils } from "lucide-react";
 
 export default function MealSection({ title, items = [] }) {
   return (
@@ -16,17 +16,22 @@ export default function MealSection({ title, items = [] }) {
       ) : (
         items.map((item) => {
           const isAvailable = Boolean(item.is_available);
+          const displayName = item.name || item.item_name || "Untitled Dish";
+
           return (
             <article key={item.id} className="food-card">
               {item.image_url && (
                 <img
                   src={item.image_url}
-                  alt={item.name}
+                  alt={displayName}
                   className="food-thumb"
                 />
               )}
               <div className="food-info">
-                <div className="food-name">{item.name}</div>
+                <div className="food-name">{displayName}</div>
+                {item.description && (
+                  <p className="food-description">{item.description}</p>
+                )}
                 <span
                   className={`status-badge ${
                     isAvailable ? "status-available" : "status-unavailable"
